@@ -42,18 +42,6 @@ Because the dataset contains ~100 images per class, training a convolutional neu
 - `output_demo.mp4` — Sample output video demonstrating live bounding box detection and activity classification.
 - `requirements.txt` — Required Python dependencies.
 
-## How to Run Locally
-1. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. **Run video inference:**
-   * By default, `video_inference.py` reads `test_video.mp4` and writes `output_demo.mp4`. To use a live webcam instead, change `video_source = 0` inside `video_inference.py`.
-   ```bash
-   python video_inference.py
-   ```
-   *(Press `q` at any time to stop the video window.)*
-
 ## Observations & Limitations
 - **Two-Stage Inference Improvement:** Full-frame image classification struggles when the subject is far from the camera because background scenery dominates the `224×224` input. Adding `YOLOv8n` person cropping isolates the subject's body posture and makes predictions noticeably more stable.
 - **Single-Frame vs. Temporal Motion:** Because the classifier evaluates individual frames rather than motion across time, back-view walking (where one leg occludes the other mid-stride) can briefly resemble a static standing pose. Extending this pipeline to a sequence model (such as a CNN + LSTM or keypoint velocity tracking) would capture temporal movement directly.
