@@ -1,7 +1,7 @@
 # DL-MODEL-TO-PREDICT-HUMAN-ACTIONS
 # Human Activity Classification: Standing (Static) vs. Walking
 
-A computer vision deep learning project built with **PyTorch** and **OpenCV** to classify human activity into **Standing (Static)** and **Walking**, demonstrated on a real-time video stream.
+A  deep learning model built with **PyTorch** and **OpenCV** to classify human activity into **Standing** and **Walking**, demonstrated on a real-time video stream.
 
 ## Approach & Architecture
 Because the dataset contains ~100 images per class, training a convolutional neural network from scratch would quickly overfit. Instead, I used **transfer learning** paired with a two-stage inference pipeline:
@@ -35,13 +35,13 @@ Because the dataset contains ~100 images per class, training a convolutional neu
 | **Actual: Walking** | 0 | 20 |
 
 ## Repository Structure
-- `train_and_evaluate.ipynb` — Google Colab notebook for data augmentation, MobileNetV2 training, and evaluation metrics.
+- `train_and_evaluate.ipynb` — Google colab notebook for data augmentation, MobileNetV2 training, and evaluation metrics.
 - `extract_frames.py` — OpenCV utility script used to extract evenly spaced frames from raw video clips.
-- `video_inference.py` — Real-time video stream / webcam inference script combining YOLOv8 person cropping and MobileNetV2 classification.
+- `video_inference.py` — Real-time video stream script combining YOLOv8 person cropping and MobileNetV2 classification.
 - `best_activity_model.pth` — Saved PyTorch weights for the trained classifier.
-- `output_demo.mp4` — Sample output video demonstrating live bounding box detection and activity classification.
+- `output_demo.mp4` — Sample output video demonstrating live activity classification.
 - `requirements.txt` — Required Python dependencies.
 
 ## Observations & Limitations
-- **Two-Stage Inference Improvement:** Full-frame image classification struggles when the subject is far from the camera because background scenery dominates the `224×224` input. Adding `YOLOv8n` person cropping isolates the subject's body posture and makes predictions noticeably more stable.
-- **Single-Frame vs. Temporal Motion:** Because the classifier evaluates individual frames rather than motion across time, back-view walking (where one leg occludes the other mid-stride) can briefly resemble a static standing pose. Extending this pipeline to a sequence model (such as a CNN + LSTM or keypoint velocity tracking) would capture temporal movement directly.
+- **Two-Stage Inference Improvement:** When the person is far from the camera background dominated the input which is in 224 x 224  input which makes image classification a bit hard . Adding Yolov8n isolates the the person's body posture and makes predictions
+- **Single-Frame vs. Temporal Motion:** Classifier evalutes individual frames rather than motion which causes the model to predict standing even though the person is walking back where one leg is behind another which resembles standing pose
